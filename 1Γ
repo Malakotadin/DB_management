@@ -1,0 +1,5 @@
+SELECT distinct s.country , count(d.observation_date) as dob , d.observation_date as datay , d.tmin_c as mini
+FROM stationsi  s JOIN  daily_temperaturesi d ON s.station_id=d.station_id
+where   d.tmin_c <80 and s.country = 'Greece' and d.observation_date < '2027-01-02'
+GROUP BY s.country ,d.observation_date ,d.tmin_c
+order by dob ;
